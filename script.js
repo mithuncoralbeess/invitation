@@ -75,7 +75,6 @@
   }
 
   function renderContent() {
-    document.title = `${content.eyebrow} ${content.recipient}`;
     displayEyebrow.textContent = content.eyebrow;
     displayRecipient.textContent = content.recipient;
     displaySigIntro.textContent = content.signature;

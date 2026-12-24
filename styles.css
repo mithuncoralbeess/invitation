@@ -73,7 +73,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 55%;
   transform: scale(1.015);
   transition: transform 1.2s var(--ease-silk), filter 0.8s ease;
 }
@@ -87,8 +87,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 92% 48% at 50% 49%, rgba(247, 243, 236, 0.48) 0%, rgba(247, 243, 236, 0.12) 62%, transparent 100%),
-    linear-gradient(180deg, rgba(245, 239, 230, 0.08) 0%, transparent 18%, transparent 82%, rgba(235, 226, 214, 0.18) 100%);
+    radial-gradient(ellipse 84% 46% at 50% 48%, rgba(250, 246, 238, 0.34) 0%, rgba(250, 246, 238, 0.08) 64%, transparent 100%),
+    linear-gradient(180deg, rgba(250, 246, 238, 0.22) 0%, transparent 26%, rgba(246, 240, 230, 0.18) 68%, rgba(246, 240, 230, 0.42) 100%);
 }
 
 /* Subtle breathing morning sunlight beam */
@@ -141,18 +141,37 @@ body {
   gap: clamp(18px, 3vh, 28px);
 }
 
-/* Header text above envelope */
+/* Header logo & text above envelope */
 .intro-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   transition: opacity 0.48s var(--ease-silk), transform 0.58s var(--ease-silk);
   animation: softEnter 0.85s var(--ease-silk) backwards;
+}
+
+.brand-logo {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-img {
+  height: clamp(82px, 21vw, 96px);
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(62, 42, 28, 0.08));
 }
 
 .eyebrow {
   font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.28em;
   color: var(--burgundy);
   text-transform: uppercase;
   margin-bottom: 6px;
@@ -160,12 +179,14 @@ body {
 
 .recipient-name {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(2.45rem, 10.5vw, 3.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(0.96rem, 3.6vw, 1.18rem);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #281f1c;
+  max-width: 340px;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
@@ -621,11 +642,13 @@ body {
 
 .signature-line {
   font-family: var(--font-script);
-  font-size: clamp(1.75rem, 6.8vw, 2.15rem);
-  line-height: 1.1;
+  font-size: clamp(1.6rem, 6vw, 2.05rem);
+  line-height: 1.15;
   color: var(--burgundy);
   letter-spacing: 0.01em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  text-align: center;
+  max-width: 92%;
+  text-shadow: 0 1px 12px rgba(252, 248, 240, 0.9), 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 .cta-btn {
@@ -820,12 +843,29 @@ body {
 .letter-scroll {
   position: relative;
   z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 12px;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 34px 30px 28px;
+  padding: 24px 20px 20px;
   scrollbar-width: thin;
   scrollbar-color: rgba(122, 38, 51, 0.24) transparent;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18px,
+    #000 calc(100% - 18px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 18px,
+    #000 calc(100% - 18px),
+    transparent 100%
+  );
 }
 
 .letter-scroll::-webkit-scrollbar {
@@ -882,7 +922,21 @@ body {
 }
 
 .letter-body p {
-  text-align: left;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.letter-body .letter-details {
+  margin: 4px auto;
+  padding: 16px 20px;
+  width: 100%;
+  border-top: 1px solid rgba(122, 38, 51, 0.16);
+  border-bottom: 1px solid rgba(122, 38, 51, 0.16);
+  background: rgba(246, 239, 229, 0.5);
+  border-radius: 3px;
+  line-height: 1.75;
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .letter-closing-block {
@@ -905,20 +959,6 @@ body {
   font-size: 2.05rem;
   line-height: 1.05;
   color: var(--burgundy);
-}
-
-.letter-footer-seal {
-  width: 44px;
-  height: 44px;
-  margin: 14px auto 0;
-  opacity: 0.88;
-}
-
-.letter-footer-seal img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 3px 6px rgba(64, 24, 28, 0.24));
 }
 
 /* Staggered soft ink reveal inside the opened letter */
@@ -976,14 +1016,25 @@ body {
     gap: clamp(22px, 3.2vh, 34px);
   }
 
+  .brand-logo {
+    margin-bottom: 16px;
+  }
+
+  .brand-logo-img {
+    height: clamp(104px, 12vh, 126px);
+    max-width: 240px;
+  }
+
   .eyebrow {
-    font-size: 0.76rem;
+    font-size: 0.8rem;
     letter-spacing: 0.34em;
     margin-bottom: 8px;
   }
 
   .recipient-name {
-    font-size: clamp(3.15rem, 4.6vw, 4.35rem);
+    font-size: clamp(1.2rem, 1.65vw, 1.48rem);
+    max-width: none;
+    letter-spacing: 0.1em;
   }
 
   .wax-seal-btn {
@@ -1029,7 +1080,8 @@ body {
   }
 
   .letter-scroll {
-    padding: 46px 56px 40px;
+    margin: 16px;
+    padding: 32px 42px 26px;
   }
 
   .letter-top-ornament {
@@ -1057,12 +1109,6 @@ body {
 
   .letter-closing-sign {
     font-size: 2.4rem;
-  }
-
-  .letter-footer-seal {
-    width: 52px;
-    height: 52px;
-    margin-top: 18px;
   }
 }
 

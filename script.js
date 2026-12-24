@@ -1,13 +1,13 @@
 (() => {
   const DEFAULT_CONTENT = {
-    eyebrow: "A LETTER FOR",
-    recipient: "mithun",
-    signature: "with love, mithun raj",
-    salutation: "My dearest mithun,",
+    eyebrow: "OUR NEW CHAPTER,",
+    recipient: "WITH THE SAME COMMITMENT.",
+    signature: "With Regards, Amicus Populo",
+    salutation: "Unveiling Our New Office",
     message: [
-      "I wanted to pause the rush of the day just to send you something small, quiet, and meant only for you.",
-      "Every thoughtful moment, shared laugh, and gentle memory we have collected stays close to my heart—like pressed flowers kept between the pages of a favorite book.",
-      "May today bring you calm morning light, warm company, and every reason to smile without holding back.",
+      "Happy to inform you that we are moving to a new space to serve you better.",
+      "🗓️ December 28, 2026\n📍 Find us at:\nOffice No. 308, Third Floor\nGridco Building 1, C-Ring Road\nAl Muntazah, Zone 24\nDoha, Qatar",
+      "We look forward continuing to be your trusted legal partner.",
     ].join("\n\n"),
     petals: true,
     sound: true,
@@ -69,8 +69,8 @@
       };
     }
     return {
-      label: "with love,",
-      name: clean || "mithun raj",
+      label: "",
+      name: clean || "Amicus Populo",
     };
   }
 
@@ -102,12 +102,16 @@
       paragraphs.forEach((text) => {
         const p = document.createElement("p");
         p.textContent = text;
+        if (text.includes("\n")) {
+          p.className = "letter-details";
+        }
         letterBody.appendChild(p);
       });
     }
 
     const sigParts = splitSignature(content.signature);
     letterClosingLabel.textContent = sigParts.label;
+    letterClosingLabel.hidden = !sigParts.label;
     letterClosingSign.textContent = sigParts.name;
   }
 

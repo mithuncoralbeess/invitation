@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#efe9df" />
-  <title>A Letter For Mithun</title>
+  <title>Our New Chapter — Amicus Populo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,11 +16,11 @@
 <body>
   <!-- Full-bleed responsive stage (mobile portrait & widescreen desktop) -->
   <main class="app-shell" id="app" data-state="closed">
-    <!-- Responsive photorealistic flat-lay background -->
+    <!-- Responsive photorealistic Doha, Qatar background -->
     <div class="bg-layer" aria-hidden="true">
       <picture class="bg-picture">
-        <source srcset="assets/bg-flatlay-desktop.jpg" media="(min-aspect-ratio: 1/1)" />
-        <img src="assets/bg-flatlay.jpg" alt="" class="bg-image" />
+        <source srcset="assets/bg-qatar-desktop.jpg" media="(min-aspect-ratio: 1/1)" />
+        <img src="assets/bg-qatar-mobile.jpg" alt="" class="bg-image" />
       </picture>
       <div class="bg-vignette"></div>
       <div class="sunlight-sweep"></div>
@@ -31,10 +31,13 @@
 
     <!-- Center interactive envelope composition -->
     <section class="scene" aria-label="Interactive love letter envelope">
-      <!-- Intro Heading -->
+      <!-- Intro Logo & Heading -->
       <div class="intro-header" id="intro-header">
-        <p class="eyebrow" id="display-eyebrow">A LETTER FOR</p>
-        <h1 class="recipient-name" id="display-recipient">mithun</h1>
+        <div class="brand-logo">
+          <img src="assets/logo.png" alt="Amicus Populo" class="brand-logo-img" />
+        </div>
+        <p class="eyebrow" id="display-eyebrow">OUR NEW CHAPTER,</p>
+        <h1 class="recipient-name" id="display-recipient">WITH THE SAME COMMITMENT.</h1>
       </div>
 
       <!-- 3D Envelope Stage -->
@@ -57,9 +60,9 @@
                   <path d="M4 8h20M40 8h20" opacity="0.5" />
                   <path d="M32 3c2 2.4 4.2 3.8 6 5-1.8 1.2-4 2.6-6 5-2-2.4-4.2-3.8-6-5 1.8-1.2 4-2.6 6-5Z" fill="currentColor" opacity="0.7" />
                 </svg>
-                <p class="preview-eyebrow" id="preview-eyebrow">A LETTER FOR MITHUN</p>
-                <p class="preview-salutation" id="preview-salutation">My dearest mithun,</p>
-                <p class="preview-excerpt" id="preview-excerpt">I wanted to pause the rush of the day just to send you something quiet and meant only for you…</p>
+                <p class="preview-eyebrow" id="preview-eyebrow">OUR NEW CHAPTER, WITH THE SAME COMMITMENT.</p>
+                <p class="preview-salutation" id="preview-salutation">Unveiling Our New Office</p>
+                <p class="preview-excerpt" id="preview-excerpt">Happy to inform you that we are moving to a new space to serve you better.</p>
               </div>
             </div>
           </div>
@@ -164,7 +167,7 @@
 
       <!-- Footer Signature & CTA -->
       <div class="intro-footer" id="intro-footer">
-        <p class="signature-line" id="display-signature-intro">with love, mithun raj</p>
+        <p class="signature-line" id="display-signature-intro">With Regards, Amicus Populo</p>
         <button type="button" id="open-btn" class="cta-btn">
           <span>Open the letter</span>
         </button>
@@ -190,20 +193,16 @@
               </svg>
             </div>
 
-            <p class="letter-meta reveal-step" id="letter-meta">A LETTER FOR MITHUN</p>
-            <h2 class="letter-salutation reveal-step" id="letter-salutation">My dearest mithun,</h2>
+            <p class="letter-meta reveal-step" id="letter-meta">OUR NEW CHAPTER, WITH THE SAME COMMITMENT.</p>
+            <h2 class="letter-salutation reveal-step" id="letter-salutation">Unveiling Our New Office</h2>
 
             <div class="letter-body reveal-step" id="letter-body">
               <!-- Populated dynamically from state -->
             </div>
 
             <div class="letter-closing-block reveal-step">
-              <p class="letter-closing-label" id="letter-closing-label">with all my love,</p>
-              <p class="letter-closing-sign" id="letter-closing-sign">mithun raj</p>
-            </div>
-
-            <div class="letter-footer-seal reveal-step" aria-hidden="true">
-              <img src="assets/wax-seal.png" alt="" />
+              <p class="letter-closing-label" id="letter-closing-label">With Regards,</p>
+              <p class="letter-closing-sign" id="letter-closing-sign">Amicus Populo</p>
             </div>
           </div>
         </article>
